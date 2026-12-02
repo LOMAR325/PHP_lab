@@ -39,9 +39,9 @@ if ($q !== "") {
     <?php if ($q === ""): ?>
         <p>Введите часть названия книги.</p>
     <?php elseif (count($books) === 0): ?>
-        <p>По запросу «<?= htmlspecialchars($q) ?>» ничего не найдено.</p>
+        <p>По запросу "<?= htmlspecialchars($q) ?>" ничего не найдено.</p>
     <?php else: ?>
-        <p>По запросу «<?= htmlspecialchars($q) ?>» найдено книг: <?= count($books) ?></p>
+        <p>По запросу "<?= htmlspecialchars($q) ?>" найдено книг: <?= count($books) ?></p>
         <table>
             <tr>
                 <th>Название</th>
@@ -60,10 +60,6 @@ if ($q !== "") {
         </table>
     <?php endif; ?>
 
-    <p class="hint">
-        Проверка защиты от SQL-инъекции: введите <code>' OR '1'='1</code> —
-        с подготовленным запросом это просто текст, и книг с таким названием нет.
-    </p>
 </body>
 
 </html>
