@@ -2,7 +2,6 @@
 require_once "book.php";
 require_once "library.php";
 
-# Вывод списка книг — show() и findBook() только возвращают массив, а выводит его страница
 function printBooks($books)
 {
     if (count($books) === 0) {

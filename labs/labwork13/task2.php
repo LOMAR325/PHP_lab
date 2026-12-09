@@ -1,9 +1,6 @@
 <?php
-# Абстракция: Transport — общее понятие «транспорт».
-# Он говорит, ЧТО умеет любой транспорт (move), но не говорит, КАК.
 abstract class Transport
 {
-    # protected — видно в этом классе и в наследниках, но НЕ снаружи
     protected $name;
     protected $speed = 0;
     protected $maxSpeed;
@@ -14,7 +11,6 @@ abstract class Transport
         $this->maxSpeed = $maxSpeed;
     }
 
-    # Инкапсуляция: скорость меняется только через этот метод, а он проверяет значение
     public function setSpeed($speed)
     {
         if ($speed < 0 || $speed > $this->maxSpeed) {
@@ -28,17 +24,14 @@ abstract class Transport
         return $this->speed;
     }
 
-    # Общий метод — один на всех наследников (наследование)
     public function info()
     {
         return "{$this->name}: {$this->move()}, скорость {$this->speed} км/ч";
     }
 
-    # Абстрактный метод — без тела, каждый наследник обязан написать свой
     abstract public function move();
 }
 
-# Наследование: наследники получают всё от Transport и дописывают только move()
 class Car extends Transport
 {
     public function move()
@@ -91,12 +84,12 @@ class Boat extends Transport
         Он описывает, <b>что</b> умеет любой транспорт, но не <b>как</b>. Создать «просто транспорт» нельзя:
     </p>
     <pre><?php
-    try {
-        $t = new Transport("Что-то", 100);
-    } catch (Error $e) {
-        echo "Error: ", $e->getMessage();
-    }
-    ?></pre>
+            try {
+                $t = new Transport("Что-то", 100);
+            } catch (Error $e) {
+                echo "Error: ", $e->getMessage();
+            }
+            ?></pre>
 
     <h2>Наследование</h2>
     <p>
@@ -105,9 +98,9 @@ class Boat extends Transport
         Наследники дописали только свой <code>move()</code>.
     </p>
     <pre><?php
-    echo "Car — это Transport? ";
-    var_dump($car instanceof Transport);
-    ?></pre>
+            echo "Car — это Transport? ";
+            var_dump($car instanceof Transport);
+            ?></pre>
 
     <h2>Полиморфизм</h2>
     <p>
@@ -115,12 +108,12 @@ class Boat extends Transport
         Цикл не знает, машина перед ним или лодка, а результат у каждого свой:
     </p>
     <pre><?php
-    $transports = [$car, $bicycle, $boat];
+            $transports = [$car, $bicycle, $boat];
 
-    foreach ($transports as $transport) {
-        echo $transport->info(), "\n";
-    }
-    ?></pre>
+            foreach ($transports as $transport) {
+                echo $transport->info(), "\n";
+            }
+            ?></pre>
 
     <h2>Инкапсуляция</h2>
     <p>
@@ -128,22 +121,22 @@ class Boat extends Transport
         только через <code>setSpeed()</code>, который проверяет значение.
     </p>
     <pre><?php
-    echo "Прямая запись \$car->speed = 500:\n";
-    try {
-        $car->speed = 500;
-    } catch (Error $e) {
-        echo "  Error: ", $e->getMessage(), "\n";
-    }
+            echo "Прямая запись \$car->speed = 500:\n";
+            try {
+                $car->speed = 500;
+            } catch (Error $e) {
+                echo "  Error: ", $e->getMessage(), "\n";
+            }
 
-    echo "Через метод \$bicycle->setSpeed(300):\n";
-    try {
-        $bicycle->setSpeed(300);
-    } catch (Exception $e) {
-        echo "  Exception: ", $e->getMessage(), "\n";
-    }
+            echo "Через метод \$bicycle->setSpeed(300):\n";
+            try {
+                $bicycle->setSpeed(300);
+            } catch (Exception $e) {
+                echo "  Exception: ", $e->getMessage(), "\n";
+            }
 
-    echo "Скорость велосипеда не изменилась: ", $bicycle->getSpeed(), " км/ч";
-    ?></pre>
+            echo "Скорость велосипеда не изменилась: ", $bicycle->getSpeed(), " км/ч";
+            ?></pre>
 </body>
 
 </html>

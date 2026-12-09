@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#e6f2e8"/>
+  <path d="M320 150c-60 40-80 110-40 170 10-60 30-100 70-130-30 40-45 80-50 140 70-30 90-110 20-180z" fill="#9fc7a6"/>
+  <text x="320" y="390" font-family="Arial, sans-serif" font-size="28" fill="#6b7a6e" text-anchor="middle">Нет фото</text>
+</svg>

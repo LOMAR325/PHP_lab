@@ -1,16 +1,10 @@
 <?php
-# Задание 5: класс Book из задания 3, переделанный в абстрактный базовый класс.
-# Изменения отмечены комментариями «ЗАДАНИЕ 5».
-
-# ЗАДАНИЕ 5: интерфейс — список методов, которые обязан иметь класс
 interface Digital
 {
-    public function getFormat();   // формат файла
-    public function getSize();     // размер файла
+    public function getFormat();   
+    public function getSize();     
 }
 
-# ЗАДАНИЕ 5: abstract — объект Book создать нельзя, только наследников
-#            implements Digital — Book обещает реализовать методы интерфейса
 abstract class Book implements Digital
 {
     private static $lastId = 0;
@@ -20,7 +14,7 @@ abstract class Book implements Digital
     private $author;
     private $year;
     private $pageCount;
-    private $format;   // ЗАДАНИЕ 5: формат файла
+    private $format;   
 
     private $available = true;
 
@@ -37,10 +31,8 @@ abstract class Book implements Digital
         $this->format = $format;
     }
 
-    # ЗАДАНИЕ 5: абстрактный метод — без тела, его пишут наследники
     abstract public function getGenre();
 
-    # ЗАДАНИЕ 5: методы интерфейса Digital
     public function getFormat()
     {
         return $this->format;
@@ -48,10 +40,8 @@ abstract class Book implements Digital
 
     public function getSize()
     {
-        return $this->pageCount * 2;   // размер в КБ: примерно 2 КБ на страницу
+        return $this->pageCount * 2;  
     }
-
-    # ----- дальше всё как в задании 3 -----
 
     public function getId()
     {
@@ -144,7 +134,6 @@ abstract class Book implements Digital
     }
 }
 
-# ЗАДАНИЕ 5: наследники — получают от Book всё и пишут только getGenre()
 class FictionBook extends Book
 {
     public function getGenre()

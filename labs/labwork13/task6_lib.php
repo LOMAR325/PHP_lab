@@ -1,8 +1,4 @@
 <?php
-# Задание 6: один файл — пространство имён University и три подпространства.
-# Несколько пространств в одном файле пишутся блоками в фигурных скобках.
-
-# Пространство University — функции
 namespace University {
     function welcome($name)
     {
@@ -11,11 +7,10 @@ namespace University {
 
     function currentNamespace()
     {
-        return __NAMESPACE__;   // имя текущего пространства
+        return __NAMESPACE__;  
     }
 }
 
-# Подпространство University\Students — класс Student
 namespace University\Students {
     class Student
     {
@@ -35,7 +30,6 @@ namespace University\Students {
     }
 }
 
-# Подпространство University\Teachers — класс Teacher
 namespace University\Teachers {
     class Teacher
     {
@@ -55,7 +49,6 @@ namespace University\Teachers {
     }
 }
 
-# Подпространство University\Courses — класс Course
 namespace University\Courses {
     class Course
     {

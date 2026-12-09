@@ -1,9 +1,9 @@
 <?php
-require_once "task6_lib.php";   // подключить файл с пространствами имён
+require_once "task6_lib.php";   
 
-use University\Students\Student;              // дальше можно писать просто Student
-use University\Teachers\Teacher as Lecturer;  // псевдоним: Teacher будет называться Lecturer
-use function University\welcome;              // импорт функции — со словом function
+use University\Students\Student;              
+use University\Teachers\Teacher as Lecturer;  
+use function University\welcome;             
 ?>
 <html>
 
