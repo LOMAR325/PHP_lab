@@ -1,15 +1,18 @@
 /* ---------- Цвета и общее ---------- */
 
+/* Цвета взяты из фирменного стиля питомника «Алькрона» */
 :root {
-    --green-dark: #1f4d2b;
-    --green: #2e7d32;
-    --green-light: #e6f2e8;
-    --text: #1d2a20;
-    --muted: #6b7a6e;
-    --border: #dce6de;
-    --bg: #f6f9f6;
-    --white: #ffffff;
-    --red: #c62828;
+    --green-dark: #1d4630;
+    --green: #2f6b45;
+    --green-light: #e7efe4;
+    --green-hover: #d6e4d1;
+    --text: #17201a;
+    --muted: #5b665d;
+    --border: #e2d9c6;
+    --bg: #faf7f0;
+    --white: #fffdf8;
+    --red: #b3261e;
+    --red-light: #fbeae6;
 }
 
 * {
@@ -27,7 +30,7 @@ body {
 
 h1,
 h2 {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: Literata, Georgia, "Times New Roman", serif;
     color: var(--green-dark);
     line-height: 1.2;
 }
@@ -89,7 +92,7 @@ img {
 }
 
 .button-light:hover {
-    background: #d3e8d7;
+    background: var(--green-hover);
 }
 
 .button-danger {
@@ -97,7 +100,7 @@ img {
 }
 
 .button-danger:hover {
-    background: #a31f1f;
+    background: #8f1e18;
 }
 
 /* кнопка, которая выглядит как ссылка (для форм удаления) */
@@ -137,13 +140,15 @@ img {
 }
 
 .logo-mark {
-    font-size: 32px;
+    width: 48px;
+    height: 48px;
 }
 
 .logo b {
     display: block;
-    font-family: Georgia, serif;
+    font-family: Literata, Georgia, serif;
     font-size: 22px;
+    letter-spacing: 0.5px;
 }
 
 .logo small {
@@ -361,7 +366,7 @@ img {
 }
 
 .subcategories a:hover {
-    background: #d3e8d7;
+    background: var(--green-hover);
 }
 
 /* ---------- Страница растения ---------- */
@@ -494,7 +499,7 @@ img {
 }
 
 .message.error {
-    background: #fdecea;
+    background: var(--red-light);
     color: var(--red);
 }
 
@@ -529,7 +534,7 @@ img {
 .footer {
     padding: 24px 0;
     background: var(--green-dark);
-    color: #cfe3d3;
+    color: #e7efe4;
     font-size: 14px;
 }
 
@@ -538,7 +543,7 @@ img {
 }
 
 .footer .muted {
-    color: #9fbea6;
+    color: #a9c3ae;
 }
 
 /* ---------- Узкий экран (телефон) ---------- */

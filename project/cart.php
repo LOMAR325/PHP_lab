@@ -8,7 +8,6 @@ if (!isset($_SESSION["user_id"])) {
     exit;
 }
 
-// Убрать одно растение из корзины
 if (isset($_POST["remove"])) {
     $id = (int) $_POST["id"];
     unset($_SESSION["cart"][$id]);
@@ -17,7 +16,6 @@ if (isset($_POST["remove"])) {
     exit;
 }
 
-// Очистить корзину
 if (isset($_POST["clear"])) {
     $_SESSION["cart"] = [];
 
@@ -25,7 +23,6 @@ if (isset($_POST["clear"])) {
     exit;
 }
 
-// Собираем строки корзины: данные растения из базы + количество из сессии
 $items = [];
 $total = 0;
 

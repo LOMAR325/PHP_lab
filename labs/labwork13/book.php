@@ -1,30 +1,27 @@
 <?php
-# Класс Book — задание 3. Его же использует задание 4 (класс Library).
 class Book
 {
-    private static $lastId = 0;   // статический счётчик — один на весь класс, помнит последний выданный id
+    private static $lastId = 0;
 
-    private $id;          // номер этой книги — только для чтения
+    private $id;
     private $title;
     private $author;
     private $year;
-    private $pageCount;   // только для чтения, назначается случайно в конструкторе
+    private $pageCount;
 
-    private $available = true;   // для задания 4: книга в библиотеке (true) или её взяли (false)
+    private $available = true;
 
     public function __construct($title, $author, $year)
     {
-        self::$lastId++;              // автоинкремент: счётчик +1
-        $this->id = self::$lastId;    // и этот номер получает новая книга
+        self::$lastId++;
+        $this->id = self::$lastId;
 
-        $this->setTitle($title);      // через сеттеры — чтобы сработали проверки
+        $this->setTitle($title);
         $this->setAuthor($author);
         $this->setYear($year);
 
         $this->pageCount = rand(100, 1000);
     }
-
-    # ----- геттеры -----
 
     public function getId()
     {
@@ -51,8 +48,6 @@ class Book
         return $this->pageCount;
     }
 
-    # ----- сеттеры (для id и pageCount их нет — они только для чтения) -----
-
     public function setTitle($title)
     {
         if (trim($title) === "") {
@@ -77,8 +72,6 @@ class Book
         $this->year = $year;
     }
 
-    # ----- для задания 4 -----
-
     public function isAvailable()
     {
         return $this->available;
@@ -89,9 +82,6 @@ class Book
         $this->available = $available;
     }
 
-    # ----- магические методы -----
-
-    # Читают недоступное (private) свойство: echo $book->title
     public function __get($name)
     {
         if (property_exists($this, $name)) {
@@ -100,7 +90,6 @@ class Book
         throw new Exception("Свойства $name нет");
     }
 
-    # Записывают в недоступное свойство: $book->title = "..."
     public function __set($name, $value)
     {
         if ($name === "title") {
@@ -114,13 +103,11 @@ class Book
         }
     }
 
-    # Объект как строка: echo $book
     public function __toString()
     {
         return "№{$this->id}. {$this->author} — «{$this->title}», {$this->year} г., {$this->pageCount} стр.";
     }
 
-    # Вызов несуществующего метода: $book->read(10, 20)
     public function __call($name, $arguments)
     {
         return "Метода $name() нет. Переданные аргументы: " . implode(", ", $arguments);

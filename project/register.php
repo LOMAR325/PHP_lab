@@ -3,7 +3,7 @@ session_start();
 require "database/db.php";
 require "functions.php";
 
-$errors = [];   // ошибки по полям: $errors["login"] = "..."
+$errors = [];   
 $login = "";
 $email = "";
 
@@ -13,7 +13,7 @@ if (isset($_POST["register"])) {
     $password = $_POST["password"];
     $password2 = $_POST["password2"];
 
-    // Логин: латинские буквы, цифры и _, от 3 до 20 символов (регулярные выражения — ЛР10)
+    // Логин
     if (!preg_match('/^[a-zA-Z0-9_]{3,20}$/', $login)) {
         $errors["login"] = "От 3 до 20 символов: латинские буквы, цифры, _";
     } else {
@@ -43,9 +43,8 @@ if (isset($_POST["register"])) {
         $errors["password2"] = "Пароли не совпадают";
     }
 
-    // Ошибок нет — записываем пользователя
     if (count($errors) === 0) {
-        $hash = password_hash($password, PASSWORD_DEFAULT);   // в базе только хеш, не пароль
+        $hash = password_hash($password, PASSWORD_DEFAULT);   
 
         $stmt = $pdo->prepare("INSERT INTO user (login, email, password_hash) VALUES (?, ?, ?)");
         $stmt->execute([$login, $email, $hash]);

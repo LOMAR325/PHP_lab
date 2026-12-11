@@ -6,7 +6,6 @@ require "functions.php";
 $categories = get_category($pdo);
 
 if (isset($_GET["id"])) {
-    // Каталог одной категории
     $id = (int) $_GET["id"];
 
     $stmt = $pdo->prepare("SELECT * FROM plant_category WHERE id = ?");
@@ -19,7 +18,6 @@ if (isset($_GET["id"])) {
     } else {
         $pageTitle = $category["category"];
 
-        // Растения этой категории и всех её подкатегорий
         $plants = [];
         foreach (get_category_ids($categories, $id) as $categoryId) {
             $stmt = $pdo->prepare("SELECT * FROM plant WHERE id_category = ? ORDER BY name");
@@ -27,7 +25,6 @@ if (isset($_GET["id"])) {
             $plants = array_merge($plants, $stmt->fetchAll());
         }
 
-        // Родительская категория — для ссылки «назад»
         $parent = false;
         if ($category["id_parent_category"] != 0) {
             $stmt = $pdo->prepare("SELECT * FROM plant_category WHERE id = ?");
@@ -36,7 +33,6 @@ if (isset($_GET["id"])) {
         }
     }
 } else {
-    // Весь каталог
     $category = null;
     $pageTitle = "Весь каталог";
     $plants = $pdo->query("SELECT * FROM plant ORDER BY name")->fetchAll();
@@ -57,7 +53,6 @@ require "partials/header.php";
     <h1><?= htmlspecialchars($pageTitle) ?></h1>
 
     <?php if ($category !== null && !empty($categories[$category["id"]])): ?>
-        <!-- Подкатегории — из того же массива, что и меню -->
         <div class="subcategories">
             <?php foreach ($categories[$category["id"]] as $sub): ?>
                 <a href="catalog.php?id=<?= $sub["id"] ?>"><?= htmlspecialchars($sub["category"]) ?></a>

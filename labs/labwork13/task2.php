@@ -66,7 +66,7 @@ class Boat extends Transport
 
 <body>
     <p><a href="lab13.php">К лабораторной</a></p>
-    <h1>Задание 2. Четыре принципа ООП</h1>
+    <h1>Задание 2</h1>
 
     <?php
     $car = new Car("Машина", 180);
@@ -79,10 +79,6 @@ class Boat extends Transport
     ?>
 
     <h2>Абстракция</h2>
-    <p>
-        Класс <code>Transport</code> — абстрактный: в нём есть абстрактный метод <code>move()</code> без тела.
-        Он описывает, <b>что</b> умеет любой транспорт, но не <b>как</b>. Создать «просто транспорт» нельзя:
-    </p>
     <pre><?php
             try {
                 $t = new Transport("Что-то", 100);
@@ -92,21 +88,12 @@ class Boat extends Transport
             ?></pre>
 
     <h2>Наследование</h2>
-    <p>
-        <code>Car</code>, <code>Bicycle</code> и <code>Boat</code> наследуют <code>Transport</code> (<code>extends</code>).
-        Свойства, конструктор, <code>setSpeed()</code> и <code>info()</code> написаны один раз — в родителе.
-        Наследники дописали только свой <code>move()</code>.
-    </p>
     <pre><?php
             echo "Car — это Transport? ";
             var_dump($car instanceof Transport);
             ?></pre>
 
     <h2>Полиморфизм</h2>
-    <p>
-        В цикле у каждого объекта вызывается один и тот же метод <code>info()</code> (а внутри него <code>move()</code>).
-        Цикл не знает, машина перед ним или лодка, а результат у каждого свой:
-    </p>
     <pre><?php
             $transports = [$car, $bicycle, $boat];
 
@@ -116,10 +103,6 @@ class Boat extends Transport
             ?></pre>
 
     <h2>Инкапсуляция</h2>
-    <p>
-        Скорость хранится в закрытом (<code>protected</code>) свойстве. Снаружи изменить её напрямую нельзя —
-        только через <code>setSpeed()</code>, который проверяет значение.
-    </p>
     <pre><?php
             echo "Прямая запись \$car->speed = 500:\n";
             try {

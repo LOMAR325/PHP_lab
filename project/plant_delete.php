@@ -7,14 +7,12 @@ if (!isset($_SESSION["user_id"])) {
     exit;
 }
 
-// Удаляем только по POST: ссылкой (GET) удалить нельзя
 if (isset($_POST["id"])) {
     $id = (int) $_POST["id"];
 
     $stmt = $pdo->prepare("DELETE FROM plant WHERE id = ?");
     $stmt->execute([$id]);
 
-    // Если растение лежало в корзине — убираем и оттуда
     unset($_SESSION["cart"][$id]);
 }
 

@@ -3,7 +3,6 @@ session_start();
 require "database/db.php";
 require "functions.php";
 
-// Только для авторизованных: гостя отправляем на вход
 if (!isset($_SESSION["user_id"])) {
     header("Location: login.php");
     exit;
@@ -12,7 +11,6 @@ if (!isset($_SESSION["user_id"])) {
 $categories = get_category($pdo);
 
 $errors = [];
-// Значения полей — пустые при первом открытии, введённые — после ошибки
 $name = "";
 $latinName = "";
 $categoryId = 0;
@@ -36,7 +34,6 @@ if (isset($_POST["save"])) {
         $errors["price"] = "Цена должна быть числом больше 0";
     }
 
-    // Картинку сохраняем, только если остальные поля верны
     $image = "";
     if (count($errors) === 0) {
         $image = save_image($_FILES["image"]);
@@ -64,7 +61,6 @@ require "partials/header.php";
 <div class="form-box wide">
     <h1>Добавить растение</h1>
 
-    <!-- enctype нужен, чтобы форма могла отправить файл -->
     <form method="post" enctype="multipart/form-data" class="form">
         <label>Название</label>
         <input type="text" name="name" value="<?= htmlspecialchars($name) ?>" required>

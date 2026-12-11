@@ -1,7 +1,4 @@
 <?php
-// Верх каждой страницы: <head>, шапка и меню.
-// Перед подключением на странице уже должны быть: session_start(), $pdo и $pageTitle.
-
 $menu = get_category($pdo);
 $cartCount = array_sum($_SESSION["cart"] ?? []);
 ?>
@@ -11,7 +8,9 @@ $cartCount = array_sum($_SESSION["cart"] ?? []);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($pageTitle) ?> — Питомник «Зелёный сад»</title>
+    <title><?= htmlspecialchars($pageTitle) ?> — Питомник «Алькрона»</title>
+    <link rel="icon" href="img/favicon.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@500;600;700&display=swap">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -19,23 +18,21 @@ $cartCount = array_sum($_SESSION["cart"] ?? []);
     <header class="header">
         <div class="container header-top">
             <a href="index.php" class="logo">
-                <span class="logo-mark">🌿</span>
+                <img src="img/logo.png" alt="Алькрона" class="logo-mark">
                 <span>
-                    <b>Зелёный сад</b>
-                    <small>питомник растений</small>
+                    <b>Алькрона</b>
+                    <small>питомник декоративных растений</small>
                 </span>
             </a>
 
             <div class="user-links">
                 <?php if (isset($_SESSION["user_id"])): ?>
-                    <!-- Авторизованный пользователь -->
                     <span class="hello">Здравствуйте, <b><?= htmlspecialchars($_SESSION["login"]) ?></b></span>
                     <a href="plant_add.php">+ Растение</a>
                     <a href="categories.php">Категории</a>
                     <a href="cart.php" class="cart-link">Корзина <span id="cart-count"><?= $cartCount ?></span></a>
                     <a href="logout.php">Выйти</a>
                 <?php else: ?>
-                    <!-- Гость -->
                     <a href="login.php">Вход</a>
                     <a href="register.php" class="button button-small">Регистрация</a>
                 <?php endif; ?>

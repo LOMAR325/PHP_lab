@@ -11,22 +11,22 @@
     <hr>
 
     <h2>Задание 1</h2>
-    <p><a href="task1.php">Найти и исправить ошибки в скриптах</a></p>
+    <p><a href="task1.php">Исправление ошибок в скриптах</a></p>
 
     <h2>Задание 2</h2>
-    <p><a href="task2.php">Класс, который показывает четыре принципа ООП</a></p>
+    <p><a href="task2.php">Четыре принципа ООП</a></p>
 
     <h2>Задание 3</h2>
-    <p><a href="task3.php">Класс Book: геттеры, сеттеры, автоинкремент id, магические методы</a></p>
+    <p><a href="task3.php">Класс Book</a></p>
 
     <h2>Задание 4</h2>
-    <p><a href="task4.php">Класс Library: выдача и возврат книг</a></p>
+    <p><a href="task4.php">Класс Library</a></p>
 
     <h2>Задание 5</h2>
-    <p><a href="task5.php">Абстрактный Book, наследники FictionBook и NonFictionBook, интерфейс Digital</a></p>
+    <p><a href="task5.php">Абстрактный класс Book и интерфейс Digital</a></p>
 
     <h2>Задание 6</h2>
-    <p><a href="task6.php">Пространства имён: классы и функции из другого файла</a></p>
+    <p><a href="task6.php">Пространства имён</a></p>
 </body>
 
 </html>

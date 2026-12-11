@@ -1,11 +1,8 @@
 <?php
-# Класс Library — задание 4. Работает с объектами Book (задание 3)
-# и с наследниками Book (задание 5). Сам файл Book не подключает —
-# нужный вариант Book подключает страница.
 class Library
 {
     private $name;
-    private $books = [];   // ключ — id книги, значение — объект Book
+    private $books = [];
 
     public function __construct($name)
     {
@@ -22,7 +19,6 @@ class Library
         $this->books[$book->getId()] = $book;
     }
 
-    # Взять книгу по id
     public function borrow($id)
     {
         if (!isset($this->books[$id])) {
@@ -38,7 +34,6 @@ class Library
         $book->setAvailable(false);
     }
 
-    # Вернуть книгу по id
     public function return($id)
     {
         if (!isset($this->books[$id])) {
@@ -54,7 +49,6 @@ class Library
         $book->setAvailable(true);
     }
 
-    # 0 — все книги, 1 — в наличии, 2 — выданные
     public function show($mode = 0)
     {
         if ($mode !== 0 && $mode !== 1 && $mode !== 2) {
@@ -78,7 +72,6 @@ class Library
         return $result;
     }
 
-    # Поиск по части названия без учёта регистра
     public function findBook($searchTitle)
     {
         $result = [];

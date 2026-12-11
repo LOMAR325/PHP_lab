@@ -5,7 +5,6 @@ require "functions.php";
 
 $id = (int) ($_GET["id"] ?? 0);
 
-// Растение вместе с названием его категории
 $stmt = $pdo->prepare("
     SELECT plant.*, plant_category.category
     FROM plant

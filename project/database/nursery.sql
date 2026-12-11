@@ -1,12 +1,7 @@
--- База данных проекта «Интернет-магазин питомника растений».
--- Импорт: phpMyAdmin → вкладка «Импорт» → выбрать этот файл.
--- Внимание: файл сначала УДАЛЯЕТ базу nursery и создаёт её заново.
-
 DROP DATABASE IF EXISTS nursery;
 CREATE DATABASE nursery CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE nursery;
 
--- Пользователи сайта
 CREATE TABLE user (
     id INT AUTO_INCREMENT PRIMARY KEY,
     login VARCHAR(50) NOT NULL UNIQUE,
@@ -15,16 +10,12 @@ CREATE TABLE user (
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
--- Категории растений = пункты меню (как в лекции 15).
--- id_parent_category = 0 — категория верхнего уровня,
--- иначе — id родительской категории.
 CREATE TABLE plant_category (
     id INT AUTO_INCREMENT PRIMARY KEY,
     category VARCHAR(100) NOT NULL,
     id_parent_category INT NOT NULL DEFAULT 0
 );
 
--- Растения (товары магазина)
 CREATE TABLE plant (
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_category INT NOT NULL,
@@ -36,11 +27,9 @@ CREATE TABLE plant (
     FOREIGN KEY (id_category) REFERENCES plant_category (id)
 );
 
--- Тестовый пользователь: логин student, пароль student123
 INSERT INTO user (login, email, password_hash) VALUES
 ('student', 'student@example.com', '$2y$10$42NVrLS.9JdM4bsAoo7/OO5R.U1iq97.6KnsDeROXBoR2Rh5kAiny');
 
--- Три уровня вложенности: Кустарники → Цветущие кустарники → Гортензии
 INSERT INTO plant_category (id, category, id_parent_category) VALUES
 (1, 'Хвойные растения', 0),
 (2, 'Лиственные деревья', 0),

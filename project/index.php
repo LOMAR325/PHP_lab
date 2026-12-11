@@ -3,7 +3,6 @@ session_start();
 require "database/db.php";
 require "functions.php";
 
-// 8 последних добавленных растений
 $newPlants = $pdo->query("SELECT * FROM plant ORDER BY id DESC LIMIT 8")->fetchAll();
 
 $pageTitle = "Главная";
@@ -16,10 +15,10 @@ require "partials/header.php";
 
 <section class="hero">
     <div class="hero-text">
-        <h1>Растения для вашего сада</h1>
+        <h1>Питомник декоративных растений «Алькрона»</h1>
         <p>
-            Хвойные и лиственные деревья, цветущие кустарники, многолетники, розы и лианы —
-            выращиваем сами и отправляем по всей стране.
+            Хвойные и лиственные деревья, цветущие кустарники, многолетники, розы и лианы
+            из питомника в Минской области.
         </p>
         <a href="catalog.php" class="button">Весь каталог</a>
     </div>

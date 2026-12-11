@@ -1,11 +1,4 @@
 <?php
-// Общие функции проекта
-
-// ---------- Меню (как в лекции 15) ----------
-
-// Достаёт все категории и раскладывает их в массив по родителям:
-// ключ — id родительской категории, значение — массив её дочерних категорий.
-// $arr[0] — категории верхнего уровня, $arr[3] — дочерние категории «Кустарников» и т. д.
 function get_category($pdo)
 {
     $rows = $pdo->query("SELECT * FROM plant_category ORDER BY id")->fetchAll();
@@ -18,11 +11,8 @@ function get_category($pdo)
     return $arr_cat;
 }
 
-// Выводит меню. Рекурсия: для каждого пункта функция вызывает саму себя,
-// чтобы вывести его подпункты. Поэтому уровней вложенности может быть сколько угодно.
 function view_category($arr, $parent_id = 0)
 {
-    // Выход из рекурсии: у этой категории нет дочерних
     if (empty($arr[$parent_id])) {
         return;
     }
@@ -31,14 +21,12 @@ function view_category($arr, $parent_id = 0)
     foreach ($arr[$parent_id] as $category) {
         echo "<li>";
         echo "<a href='catalog.php?id=" . $category["id"] . "'>" . htmlspecialchars($category["category"]) . "</a>";
-        view_category($arr, $category["id"]);   // подпункты этого пункта
+        view_category($arr, $category["id"]);   
         echo "</li>";
     }
     echo "</ul>";
 }
 
-// id категории и всех её дочерних категорий на любой глубине.
-// Нужна каталогу: в «Кустарниках» показываем и гортензии, и спиреи.
 function get_category_ids($arr, $id)
 {
     $ids = [$id];
@@ -52,9 +40,6 @@ function get_category_ids($arr, $id)
     return $ids;
 }
 
-// Пункты <option> для выпадающего списка категорий — та же рекурсия, что в view_category.
-// Перед названием ставится «— » за каждый уровень вложенности, чтобы было видно дерево.
-// $selected — id категории, которую отметить выбранной.
 function category_options($arr, $selected, $parent_id = 0, $level = 0)
 {
     if (empty($arr[$parent_id])) {
@@ -70,12 +55,6 @@ function category_options($arr, $selected, $parent_id = 0, $level = 0)
     }
 }
 
-// ---------- Загрузка картинки ----------
-
-// Сохраняет загруженную картинку в папку img/plants.
-// Возвращает: имя нового файла;
-//             "" — если файл не выбрали;
-//             false — если это не картинка или загрузка не удалась.
 function save_image($file)
 {
     if ($file["error"] === UPLOAD_ERR_NO_FILE) {
@@ -90,15 +69,12 @@ function save_image($file)
         return false;
     }
 
-    $newName = uniqid() . "." . $ext;   // уникальное имя, чтобы не затереть чужой файл
+    $newName = uniqid() . "." . $ext;   
     move_uploaded_file($file["tmp_name"], "img/plants/" . $newName);
 
     return $newName;
 }
 
-// ---------- Мелочи ----------
-
-// Путь к картинке растения (или заглушка, если картинки нет)
 function plant_image($image)
 {
     if ($image === "") {
@@ -107,7 +83,6 @@ function plant_image($image)
     return "img/plants/" . $image;
 }
 
-// Цена в виде «25.00 руб.»
 function format_price($price)
 {
     return number_format($price, 2, ".", " ") . " руб.";

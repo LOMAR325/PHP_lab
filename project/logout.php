@@ -1,6 +1,6 @@
 <?php
 session_start();
-session_destroy();   // удалить сессию целиком: и вход, и корзину
+session_destroy();   
 
 header("Location: index.php");
 exit;

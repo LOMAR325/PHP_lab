@@ -25,7 +25,7 @@ function printBooks($books)
 
 <body>
     <p><a href="lab13.php">К лабораторной</a></p>
-    <h1>Задание 4. Класс Library</h1>
+    <h1>Задание 4</h1>
 
     <?php
     $library = new Library("Городская библиотека");
@@ -36,13 +36,13 @@ function printBooks($books)
     $library->addBook(new Book("Идиот", "Фёдор Достоевский", 1869));
     ?>
 
-    <h2>addBook() и show(0) — все книги</h2>
+    <h2>addBook() и show()</h2>
     <pre><?php
     echo "Библиотека: ", $library->getName(), "\n";
     printBooks($library->show(0));
     ?></pre>
 
-    <h2>borrow() — взять книги № 1 и № 3</h2>
+    <h2>borrow()</h2>
     <pre><?php
     $library->borrow(1);
     $library->borrow(3);
@@ -54,7 +54,7 @@ function printBooks($books)
     printBooks($library->show(2));
     ?></pre>
 
-    <h2>return() — вернуть книгу № 1</h2>
+    <h2>return()</h2>
     <pre><?php
     $library->return(1);
 
@@ -62,7 +62,7 @@ function printBooks($books)
     printBooks($library->show(2));
     ?></pre>
 
-    <h2>findBook() — поиск по части названия</h2>
+    <h2>findBook()</h2>
     <pre><?php
     echo "findBook(\"сердце\"):\n";
     printBooks($library->findBook("сердце"));
@@ -74,7 +74,7 @@ function printBooks($books)
     printBooks($library->findBook("Гарри"));
     ?></pre>
 
-    <h2>Обработка ошибок</h2>
+    <h2>Ошибки</h2>
     <pre><?php
     echo "Взять книгу № 3, которую уже взяли: ";
     try {

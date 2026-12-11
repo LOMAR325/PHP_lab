@@ -10,7 +10,6 @@ if (!isset($_SESSION["user_id"])) {
 
 $id = (int) ($_GET["id"] ?? 0);
 
-// Текущие данные растения
 $stmt = $pdo->prepare("SELECT * FROM plant WHERE id = ?");
 $stmt->execute([$id]);
 $plant = $stmt->fetch();
@@ -23,7 +22,6 @@ if (!$plant) {
 $categories = get_category($pdo);
 
 $errors = [];
-// При первом открытии в полях — данные из базы
 $name = $plant["name"];
 $latinName = $plant["latin_name"];
 $categoryId = $plant["id_category"];
@@ -47,7 +45,6 @@ if (isset($_POST["save"])) {
         $errors["price"] = "Цена должна быть числом больше 0";
     }
 
-    // Новое фото — по желанию. Не выбрали файл — остаётся старое.
     $image = $plant["image"];
     if (count($errors) === 0) {
         $newImage = save_image($_FILES["image"]);

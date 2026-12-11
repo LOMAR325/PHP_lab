@@ -1,5 +1,4 @@
 <?php
-// Карточка одного растения. Подключается внутри foreach, где уже есть $plant.
 ?>
 <div class="card">
     <a href="plant.php?id=<?= $plant["id"] ?>" class="card-image">

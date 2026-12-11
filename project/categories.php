@@ -12,7 +12,6 @@ $error = "";
 $newName = "";
 $parentId = 0;
 
-// ----- Добавить категорию -----
 if (isset($_POST["add"])) {
     $newName = trim($_POST["category"]);
     $parentId = (int) $_POST["id_parent_category"];
@@ -28,11 +27,9 @@ if (isset($_POST["add"])) {
     }
 }
 
-// ----- Удалить категорию -----
 if (isset($_POST["delete"])) {
     $id = (int) $_POST["id"];
 
-    // Нельзя удалить категорию, в которой есть подкатегории или растения
     $stmt = $pdo->prepare("SELECT COUNT(*) FROM plant_category WHERE id_parent_category = ?");
     $stmt->execute([$id]);
     $childCount = $stmt->fetchColumn();
@@ -53,8 +50,6 @@ if (isset($_POST["delete"])) {
     exit;
 }
 
-// Все категории: название, родитель и сколько в каждой растений.
-// plant_category подключена дважды: c — сама категория, p — её родитель.
 $rows = $pdo->query("
     SELECT c.id, c.category, p.category AS parent,
            (SELECT COUNT(*) FROM plant WHERE plant.id_category = c.id) AS plants

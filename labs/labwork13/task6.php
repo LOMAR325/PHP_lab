@@ -1,9 +1,9 @@
 <?php
-require_once "task6_lib.php";   
+require_once "task6_lib.php";
 
-use University\Students\Student;              
-use University\Teachers\Teacher as Lecturer;  
-use function University\welcome;             
+use University\Students\Student;
+use University\Teachers\Teacher as Lecturer;
+use function University\welcome;
 ?>
 <html>
 
@@ -15,17 +15,16 @@ use function University\welcome;
 
 <body>
     <p><a href="lab13.php">К лабораторной</a></p>
-    <h1>Задание 6. Пространства имён</h1>
-    <p>Классы и функции описаны в файле <code>task6_lib.php</code>, а вызываются здесь, в <code>task6.php</code>.</p>
+    <h1>Задание 6</h1>
 
-    <h2>Полным именем, без use</h2>
+    <h2>Полное имя</h2>
     <pre><?php
     $course = new \University\Courses\Course("Высокоуровневые языки программирования", 120);
     echo $course->info(), "\n";
     echo \University\currentNamespace();
     ?></pre>
 
-    <h2>Через use</h2>
+    <h2>use</h2>
     <pre><?php
     $student = new Student("Иван Петров", "ПИ-21");
     echo $student->info(), "\n";
@@ -36,7 +35,7 @@ use function University\welcome;
     echo welcome("Иван");
     ?></pre>
 
-    <h2>Полные имена классов — Имя::class</h2>
+    <h2>::class</h2>
     <pre><?php
     echo "Student::class  = ", Student::class, "\n";
     echo "Lecturer::class = ", Lecturer::class, "\n";
