@@ -25,6 +25,11 @@ $cartCount = array_sum($_SESSION["cart"] ?? []);
                 </span>
             </a>
 
+            <form action="search.php" method="get" class="header-search">
+                <input type="text" name="q" placeholder="Поиск растений">
+                <button type="submit" class="button button-small">Найти</button>
+            </form>
+
             <div class="user-links">
                 <?php if (isset($_SESSION["user_id"])): ?>
                     <span class="hello">Здравствуйте, <b><?= htmlspecialchars($_SESSION["login"]) ?></b></span>

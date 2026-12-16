@@ -14,6 +14,16 @@ $stmt = $pdo->prepare("
 $stmt->execute([$id]);
 $plant = $stmt->fetch();
 
+$stmt = $pdo->prepare("
+    SELECT comment.*, user.login
+    FROM comment
+    JOIN user ON user.id = comment.id_user
+    WHERE comment.id_plant = ?
+    ORDER BY comment.created_at
+");
+$stmt->execute([$id]);
+$comments = $stmt->fetchAll();
+
 $pageTitle = $plant ? $plant["name"] : "Растение не найдено";
 require "partials/header.php";
 ?>
@@ -41,7 +51,6 @@ require "partials/header.php";
             <p class="price big"><?= format_price($plant["price"]) ?></p>
 
             <?php if (isset($_SESSION["user_id"])): ?>
-                <!-- Авторизованный пользователь: купить, изменить, удалить -->
                 <button class="button add-to-cart" data-id="<?= $plant["id"] ?>">В корзину</button>
 
                 <div class="actions">
@@ -52,11 +61,39 @@ require "partials/header.php";
                     </form>
                 </div>
             <?php else: ?>
-                <!-- Гость: только смотрит -->
                 <p class="muted"><a href="login.php">Войдите</a> или <a href="register.php">зарегистрируйтесь</a>, чтобы купить это растение.</p>
             <?php endif; ?>
         </div>
     </div>
+
+    <section class="comments">
+        <h2>Комментарии</h2>
+
+        <div id="comments">
+            <?php if (count($comments) === 0): ?>
+                <p class="muted" id="no-comments">Комментариев пока нет.</p>
+            <?php endif; ?>
+
+            <?php foreach ($comments as $comment): ?>
+                <div class="comment">
+                    <b><?= htmlspecialchars($comment["login"]) ?></b>
+                    <span class="muted small"><?= date("d.m.Y H:i", strtotime($comment["created_at"])) ?></span>
+                    <p><?= nl2br(htmlspecialchars($comment["text"])) ?></p>
+                </div>
+            <?php endforeach; ?>
+        </div>
+
+        <?php if (isset($_SESSION["user_id"])): ?>
+            <form id="comment-form" class="form comment-form" data-id="<?= $plant["id"] ?>">
+                <label for="comment-text">Ваш комментарий</label>
+                <textarea id="comment-text" rows="3" required></textarea>
+                <span class="error" id="comment-error"></span>
+                <button type="submit" class="button">Отправить</button>
+            </form>
+        <?php else: ?>
+            <p class="muted"><a href="login.php">Войдите</a>, чтобы оставить комментарий.</p>
+        <?php endif; ?>
+    </section>
 
 <?php endif; ?>
 

@@ -23,5 +23,5 @@ $_SESSION["cart"][$id]++;
 
 echo json_encode([
     "result" => "success",
-    "count" => array_sum($_SESSION["cart"]),  
+    "count" => array_sum($_SESSION["cart"]),
 ]);

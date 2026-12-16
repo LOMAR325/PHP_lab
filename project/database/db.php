@@ -1,5 +1,4 @@
 <?php
-// Подключение к базе данных — как в ЛР11, только база другая: nursery
 const DB_HOST = "localhost";
 const DB_PORT = 8889;
 const DB_NAME = "nursery";

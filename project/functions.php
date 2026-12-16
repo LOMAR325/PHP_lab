@@ -21,7 +21,7 @@ function view_category($arr, $parent_id = 0)
     foreach ($arr[$parent_id] as $category) {
         echo "<li>";
         echo "<a href='catalog.php?id=" . $category["id"] . "'>" . htmlspecialchars($category["category"]) . "</a>";
-        view_category($arr, $category["id"]);   
+        view_category($arr, $category["id"]);
         echo "</li>";
     }
     echo "</ul>";
@@ -69,7 +69,7 @@ function save_image($file)
         return false;
     }
 
-    $newName = uniqid() . "." . $ext;   
+    $newName = uniqid() . "." . $ext;
     move_uploaded_file($file["tmp_name"], "img/plants/" . $newName);
 
     return $newName;

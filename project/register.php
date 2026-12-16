@@ -3,7 +3,7 @@ session_start();
 require "database/db.php";
 require "functions.php";
 
-$errors = [];   
+$errors = [];
 $login = "";
 $email = "";
 
@@ -13,7 +13,6 @@ if (isset($_POST["register"])) {
     $password = $_POST["password"];
     $password2 = $_POST["password2"];
 
-    // Логин
     if (!preg_match('/^[a-zA-Z0-9_]{3,20}$/', $login)) {
         $errors["login"] = "От 3 до 20 символов: латинские буквы, цифры, _";
     } else {
@@ -24,7 +23,6 @@ if (isset($_POST["register"])) {
         }
     }
 
-    // E-mail
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors["email"] = "Некорректный e-mail";
     } else {
@@ -35,7 +33,6 @@ if (isset($_POST["register"])) {
         }
     }
 
-    // Пароль
     if (mb_strlen($password) < 6) {
         $errors["password"] = "Не короче 6 символов";
     }
@@ -44,7 +41,7 @@ if (isset($_POST["register"])) {
     }
 
     if (count($errors) === 0) {
-        $hash = password_hash($password, PASSWORD_DEFAULT);   
+        $hash = password_hash($password, PASSWORD_DEFAULT);
 
         $stmt = $pdo->prepare("INSERT INTO user (login, email, password_hash) VALUES (?, ?, ?)");
         $stmt->execute([$login, $email, $hash]);

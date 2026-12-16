@@ -12,10 +12,10 @@ if (isset($_POST["enter"])) {
 
     $stmt = $pdo->prepare("SELECT * FROM user WHERE login = ?");
     $stmt->execute([$login]);
-    $user = $stmt->fetch();   
+    $user = $stmt->fetch();
 
     if ($user && password_verify($password, $user["password_hash"])) {
-        session_regenerate_id(true);  
+        session_regenerate_id(true);
         $_SESSION["user_id"] = $user["id"];
         $_SESSION["login"] = $user["login"];
 

@@ -1,7 +1,7 @@
 
 $('.add-to-cart').on('click', function () {
-    var button = $(this);              
-    var plantId = button.data('id');    
+    var button = $(this);
+    var plantId = button.data('id');
 
     $.ajax({
         type: 'POST',
@@ -10,7 +10,7 @@ $('.add-to-cart').on('click', function () {
         dataType: 'json',
         success: function (data) {
             if (data.result == 'success') {
-                $('#cart-count').text(data.count);   
+                $('#cart-count').text(data.count);
                 button.text('Добавлено ✓');
                 setTimeout(function () {
                     button.text('В корзину');

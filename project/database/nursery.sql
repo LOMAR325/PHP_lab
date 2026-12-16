@@ -27,6 +27,16 @@ CREATE TABLE plant (
     FOREIGN KEY (id_category) REFERENCES plant_category (id)
 );
 
+CREATE TABLE comment (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_plant INT NOT NULL,
+    id_user INT NOT NULL,
+    text TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_plant) REFERENCES plant (id) ON DELETE CASCADE,
+    FOREIGN KEY (id_user) REFERENCES user (id) ON DELETE CASCADE
+);
+
 INSERT INTO user (login, email, password_hash) VALUES
 ('student', 'student@example.com', '$2y$10$42NVrLS.9JdM4bsAoo7/OO5R.U1iq97.6KnsDeROXBoR2Rh5kAiny');
 
