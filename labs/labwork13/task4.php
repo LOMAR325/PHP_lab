@@ -76,21 +76,21 @@ function printBooks($books)
 
     <h2>Ошибки</h2>
     <pre><?php
-    echo "Взять книгу № 3, которую уже взяли: ";
+    echo "Взять книгу с номером 3, которую уже взяли: ";
     try {
         $library->borrow(3);
     } catch (Exception $e) {
         echo $e->getMessage(), "\n";
     }
 
-    echo "Вернуть книгу № 2, которую не брали: ";
+    echo "Вернуть книгу с номером 2, которую не брали: ";
     try {
         $library->return(2);
     } catch (Exception $e) {
         echo $e->getMessage(), "\n";
     }
 
-    echo "Взять книгу № 99: ";
+    echo "Взять книгу с номером 99: ";
     try {
         $library->borrow(99);
     } catch (Exception $e) {

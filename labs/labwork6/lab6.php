@@ -2,11 +2,11 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Лабораторная работа №6</title>
+    <title>Лабораторная работа 6</title>
 </head>
 
 <body>
-    <h1>Лабораторная работа №6</h1>
+    <h1>Лабораторная работа 6</h1>
     <hr>
 
     <h2>Задание 1</h2>
@@ -56,11 +56,6 @@
     print_r($strings);
 
     $limit = 7;
-    //$hasLong = array_any($strings, fn($s) => strlen($s) > $limit);
-    //echo "есть ли строка длиннее $limit символов: ", var_export($hasLong, true), "\n";
-
-    //$allLonger = array_all($strings, fn($s) => strlen($s) > 1);
-    //echo "все ли строки длиннее 1 символа:   ", var_export($allLonger, true), "\n";
 
     $shortCount = count(array_filter($strings, fn($s) => strlen($s) < 5));
     echo "строк короче 5 символов:           $shortCount\n\n";

@@ -2,7 +2,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Лабораторная работа №10</title>
+    <title>Лабораторная работа 10</title>
     <style>
         .error {
             color: red;
@@ -20,7 +20,7 @@
 </head>
 
 <body>
-    <h1>Лабораторная работа №10</h1>
+    <h1>Лабораторная работа 10</h1>
     <hr>
 
     <h2 id="task1">Задание 1</h2>

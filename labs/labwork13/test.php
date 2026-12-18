@@ -1,6 +1,6 @@
 <?php
 require_once "test_shop.php";
-use Shop\Product;
+
 
 ?>
 <html>
@@ -11,10 +11,13 @@ use Shop\Product;
 
 <body>
     <?php
-
-    $a = new Product("мороженое",35);
-    echo $a->getPrice();
-
+    try {
+        $a = new Animal("Тузик", 5);
+        $b = new Animal("Тузик", 9);
+        echo $b->info();
+    } catch (Exception $e) {
+        echo "Ошибка: " . $e->getMessage();
+    }
     ?>
 
 </body>

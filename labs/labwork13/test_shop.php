@@ -1,53 +1,42 @@
 <?php
 
-namespace Shop;
-
-use Exception;
-
-interface HasPrice
+class Animal
 {
-    public function getPrice();
-}
-class Product implements HasPrice
-{
+    private $age, $name;
+    const MAX_AGE = 30;
+    private static $count = 0;
+    private $id;
 
-    protected $name;
-    protected $price;
-
-    public function __construct($name, $price)
+    public function __construct($name, $age)
     {
+        $this->setAge($age);
+        self::$count += 1;
+        $this->id = self::$count;
         $this->name = $name;
-        if ($price < 0) {
-            throw new Exception("Цена не может быть отризательной");
-        } else {
-            $this->price = $price;
-        }
     }
-    public function getPrice()
+    public function info()
     {
-        return $this->price;
+        return "№ " . $this->id . ". {$this->name}, возраст {$this->age}";
     }
-}
-class Delivery implements HasPrice
-{
+    public function getName()
+    {
+        return $this->name;
+    }
+    public function getAge()
+    {
+        return $this->age;
+    }
+    public function setAge($age)
+    {
+        if ($age > self::MAX_AGE || $age < 0) {
+            throw new Exception("Возраст должен быть от 0 до " . self::MAX_AGE);
+        } else {
 
-    public $city;
-    public function __construct($city)
-    {
-        $this->city = $city;
-    }
-    public function getPrice()
-    {
-        if ($this->city == "Minsk") {
-            return 5;
-        } else {
-            return 15;
+            $this->age = $age;
         }
     }
-}
-class Cart implements HasPrice {
-    protected $items = [];
-    public function add(HasPrice $item) {
-        $this->
+    public static function getCount()
+    {
+        return self::$count;
     }
 }

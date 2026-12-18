@@ -105,7 +105,7 @@ class Book
 
     public function __toString()
     {
-        return "№{$this->id}. {$this->author} — «{$this->title}», {$this->year} г., {$this->pageCount} стр.";
+        return "{$this->id}. {$this->author} — «{$this->title}», {$this->year} г., {$this->pageCount} стр.";
     }
 
     public function __call($name, $arguments)

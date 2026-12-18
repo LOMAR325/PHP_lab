@@ -2,11 +2,11 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Лабораторная работа №7</title>
+    <title>Лабораторная работа 7</title>
 </head>
 
 <body>
-    <h1>Лабораторная работа №7</h1>
+    <h1>Лабораторная работа 7</h1>
     <hr>
 
     <h2>Часть 1</h2>
@@ -16,13 +16,11 @@
     <?php
     echo "<pre>";
 
-    # 1
     for ($i = 6; $i < 4; $i++) {
         echo "Ё ма со, ё ма хо";
     }
     echo "# 1: ", "i = $i", "\n";
 
-    # 2
     echo "# 2: ";
     $i = 2;
     while ($i < 10) {
@@ -34,7 +32,6 @@
     }
     echo $i, "\n";
 
-    # 3
     $a = 2;
     for ($b = 0; $b < 5; $b++) {
         $a += $b;
@@ -54,7 +51,6 @@
     }
     echo "\n";
 
-    # 4.2
     echo "# 4.2: ";
     $i = 1;
     do {
@@ -302,14 +298,12 @@
     <?php
     echo "<pre>";
 
-    # 1
     echo "# 1: ", match (4) {
         '4' => 'string',
         4 => 'int',
         default => 'none'
     }, "\n";
 
-    # 2
     echo "# 2: ";
     $items = [1, 2, 'stop', 4];
     foreach ($items as $item) {
@@ -323,14 +317,12 @@
     }
     echo "\n";
 
-    # 3
     echo "# 3: ";
     require_once 'header.php';
     require_once 'header.php';
     echo 'Готово';
     echo "\n";
 
-    # 4 
     echo "# 4:\n";
 
     echo "</pre>";

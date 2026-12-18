@@ -5,12 +5,12 @@ require_once "db.php";
 
 <head>
     <meta charset="utf-8">
-    <title>Лабораторная работа №11</title>
+    <title>Лабораторная работа 11</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <h1>Лабораторная работа №11. Базы данных</h1>
+    <h1>Лабораторная работа 11. Базы данных</h1>
     <hr>
 
     <p class="ok"><?= $dbMessage ?></p>

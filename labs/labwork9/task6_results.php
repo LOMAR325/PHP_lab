@@ -52,7 +52,7 @@ $results = $_SESSION[SURVEY_ID] ?? [];
 
         <table>
             <tr>
-                <th>№</th>
+                <th>номер</th>
                 <th>имя</th>
                 <th>возраст</th>
                 <th>подъём</th>

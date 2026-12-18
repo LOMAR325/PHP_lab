@@ -1,9 +1,3 @@
--- Пароли тестовых пользователей (в базе хранятся только хеш и соль):
---   student@example.com — student123
---   ivan@example.com    — ivan12345
---   olga@example.com    — olga12345
---   admin@example.com   — admin123
-
 DROP DATABASE IF EXISTS library;
 CREATE DATABASE library CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE library;

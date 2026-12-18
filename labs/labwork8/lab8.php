@@ -5,11 +5,11 @@ declare(strict_types=1); ?>
 
 <head>
     <meta charset="utf-8">
-    <title>Лабораторная работа №8</title>
+    <title>Лабораторная работа 8</title>
 </head>
 
 <body>
-    <h1>Лабораторная работа №8</h1>
+    <h1>Лабораторная работа 8</h1>
     <hr>
 
     <h2>Задание 1</h2>
@@ -17,7 +17,6 @@ declare(strict_types=1); ?>
     <?php
     echo "<pre>";
 
-    # 1
     $a = 5;
     $b = &$a;
     echo "# 1: ";
@@ -26,7 +25,6 @@ declare(strict_types=1); ?>
 
     unset($a, $b);
 
-    # 2
     $a = 4;
     $b = 6;
     $arr = [&$a, &$a];
@@ -37,7 +35,6 @@ declare(strict_types=1); ?>
 
     unset($a, $b, $arr);
 
-    # 3.1
     $a = 2;
     $make = fn() => ++$a;
     $a2 = $make();
@@ -45,7 +42,6 @@ declare(strict_types=1); ?>
     echo $a, $a2;
     echo "\n";
 
-    # 3.2
     $a = 2;
     $make = fn(&$a) => ++$a;
     $a2 = $make($a);
@@ -244,7 +240,7 @@ declare(strict_types=1); ?>
         $ticketNumber++;
 
         echo "------------------------------\n";
-        echo "ТАЛОН № $ticketNumber\n";
+        echo "ТАЛОН НОМЕР $ticketNumber\n";
         echo "дата и время: ", date("d.m.Y H:i:s"), "\n";
         echo "специалист:   $specialist\n";
         echo "в очереди:    $queue чел.\n";

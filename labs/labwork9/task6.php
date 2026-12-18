@@ -58,7 +58,7 @@ $savedNumber = $_GET["saved"] ?? null;
     <hr>
 
     <?php if ($savedNumber !== null): ?>
-        <p class="ok">Ответ № <?= htmlspecialchars($savedNumber) ?> сохранён. Можно пройти опрос ещё раз.</p>
+        <p class="ok">Ответ номер <?= htmlspecialchars($savedNumber) ?> сохранён. Можно пройти опрос ещё раз.</p>
     <?php endif; ?>
 
     <form method="post">

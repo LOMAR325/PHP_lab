@@ -12,7 +12,7 @@
 
     <h2>Часть 1</h2>
 
-    <h3>Скрипт № 1</h3>
+    <h3>Скрипт 1</h3>
     <?php
     class NameClass
     {
@@ -32,7 +32,7 @@
     echo "</pre>";
     ?>
 
-    <h3>Скрипт № 2</h3>
+    <h3>Скрипт 2</h3>
     <?php
     class JustClass
     {
@@ -44,7 +44,7 @@
     echo "</pre>";
     ?>
 
-    <h3>Скрипт № 3</h3>
+    <h3>Скрипт 3</h3>
     <?php
     class RegularClass
     {
@@ -72,7 +72,7 @@
     echo "</pre>";  
     ?>
 
-    <h3>Скрипт № 4</h3>
+    <h3>Скрипт 4</h3>
     <?php
     echo "<pre>";
     require "task1_strings.php";
@@ -81,7 +81,7 @@
 
     <h2>Часть 2</h2>
 
-    <h3>Скрипт № 1</h3>
+    <h3>Скрипт 1</h3>
     <?php
     class SomeClass
     {
@@ -100,7 +100,7 @@
     echo "</pre>";
     ?>
 
-    <h3>Скрипт № 2</h3>
+    <h3>Скрипт 2</h3>
     <?php
     $name = "Пузослав";
 
